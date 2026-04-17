@@ -57,7 +57,7 @@ app.post('/api/calculate', (req, res) => {
 
 });
 
-const PORT = 3000;
-app.listen(PORT, () => {
-    console.log(`Server starting on http://localhost:${PORT}`);
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server starting on port ${PORT}`);
 });

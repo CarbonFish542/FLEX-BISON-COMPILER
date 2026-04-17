@@ -1,0 +1,10 @@
+node_modules
+/backend/node_modules
+/flex_bison/calc.exe
+/flex_bison/calc
+.git
+.gitignore
+README.md
+build.bat
+/scripts
+npm-debug.log

@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: flex-bison-calculator
+    env: docker
+    plan: free
+    region: oregon
+    envVars:
+      - key: PORT
+        value: 10000 # Render will override this anyway
+    healthCheckPath: /
