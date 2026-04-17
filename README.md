@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Flex & Bison Web Calculator 🚀
 
 A modern, full-stack compiler design project demonstrating lexical and syntax analysis. This application uses **FLEX** and **BISON** to build a functional arithmetic engine, with a **Node.js** backend and a sleek, interactive dark-mode UI for visualizing tokens and parse trees.
@@ -61,3 +62,7 @@ Ensure these are added to your System **PATH**.
 - **Dynamic Parse Tree**: Interactive hierarchical visualization of the expression's syntax structure.
 - **Premium UI**: Sleek dark-mode interface with smooth animations and result-in-display logic.
 - **LALR Parsing**: Robust mathematics evaluation using Bison's lookahead parsing.
+=======
+# FLEX-BISON-COMPILER
+A full-stack implementation of a compiler for arithmetic expressions. This project demonstrates lexical tokenization, context-free grammar parsing (LALR), and Abstract Syntax Tree (AST) generation. Built with C, Node.js, and a premium CSS-driven visualization dashboard.
+>>>>>>> 1211c2b468131e3cf8680f024ae16ad078506d7d
