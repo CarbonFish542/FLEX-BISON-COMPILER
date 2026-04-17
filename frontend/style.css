@@ -1,0 +1,382 @@
+:root {
+    --bg-color: #000000;
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    
+    --card-bg: #0a0a0a;
+    --card-border: #27272a;
+    
+    --btn-bg: #121212;
+    --btn-border: #27272a;
+    --btn-hover: #27272a;
+    --btn-active: #09090b;
+    
+    --display-bg: #000000;
+    --accent: #3b82f6; 
+    
+    --error: #ef4444;
+    --error-bg: rgba(239, 68, 68, 0.1);
+    --success: #10b981;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+    background: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+header h1 {
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 400;
+}
+
+/* Calculator specific */
+.calculator-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 4rem;
+}
+
+.calculator {
+    background: transparent;
+    width: 100%;
+    max-width: 340px;
+}
+
+.calc-display-container {
+    background: var(--display-bg);
+    padding: 0.5rem 0.5rem 1.5rem 0.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.calc-expression {
+    font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1rem;
+    text-align: right;
+    min-height: 1.5rem;
+    word-break: break-all;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.calc-display {
+    font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 2.25rem;
+    font-weight: 500;
+    text-align: right;
+    min-height: 2.75rem;
+    word-break: break-all;
+    color: var(--text-primary);
+    letter-spacing: -0.05em;
+    transition: color 0.3s ease;
+}
+
+.calc-keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    padding: 1rem 0;
+    border: 1px solid var(--btn-border);
+    border-radius: 6px;
+    background: var(--btn-bg);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.15s ease-out;
+    user-select: none;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.btn:active {
+    transform: scale(0.97);
+    background: var(--btn-active);
+    box-shadow: none;
+}
+
+.btn:hover {
+    background: var(--btn-hover);
+    border-color: #3f3f46;
+}
+
+.btn-num {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.btn-op {
+    color: var(--text-secondary);
+    background: #0a0a0a;
+}
+
+.btn-paren {
+    color: var(--text-muted);
+    background: #0a0a0a;
+}
+
+.btn-action {
+    color: var(--text-secondary);
+    background: #0a0a0a;
+}
+
+.btn-eval {
+    background: var(--text-primary);
+    color: var(--bg-color);
+    border-color: var(--text-primary);
+    font-weight: 500;
+}
+
+.btn-eval:hover {
+    background: #e4e4e7;
+    border-color: #e4e4e7;
+}
+
+/* Outputs */
+.output-section {
+    padding-top: 2rem;
+    border-top: 1px solid var(--card-border);
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.card h2 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.25rem;
+    color: var(--text-secondary);
+}
+
+.result-card .result {
+    font-size: 2rem;
+    font-family: 'Fira Code', monospace;
+    font-weight: 500;
+    text-align: left;
+    color: var(--text-primary);
+    transition: color 0.3s ease;
+}
+
+.result-success { color: var(--text-primary); }
+.result-error { 
+    color: var(--error); 
+    font-size: 1rem !important; 
+    font-family: 'Inter', sans-serif !important;
+    background: var(--error-bg);
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.text-muted { color: var(--text-muted); }
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 1.5rem;
+}
+
+@media(max-width: 768px) {
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tokens-list {
+    list-style: none;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 12px;
+}
+
+/* Minimal Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
+}
+
+.tokens-list li {
+    background: transparent;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--card-border);
+    display: flex;
+    justify-content: space-between;
+    opacity: 0;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.tokens-list li:last-child {
+    border-bottom: none;
+}
+
+.token-value {
+    font-family: 'Fira Code', monospace;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.token-type {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.parse-tree {
+    max-height: 400px;
+    overflow: auto;
+    background: transparent;
+}
+
+/* CSS Tree Organization Chart */
+.css-tree {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+    min-width: max-content;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.css-tree ul {
+    padding-top: 20px; 
+    position: relative;
+    transition: all 0.5s;
+    display: flex;
+    justify-content: center;
+    padding-left: 0;
+}
+
+.css-tree li {
+    text-align: center;
+    list-style-type: none;
+    position: relative;
+    padding: 20px 10px 0 10px;
+    transition: all 0.5s;
+}
+
+.css-tree li::before, .css-tree li::after {
+    content: '';
+    position: absolute; top: 0; right: 50%;
+    border-top: 2px solid var(--card-border);
+    width: 50%; height: 20px;
+}
+
+.css-tree li::after {
+    right: auto; left: 50%;
+    border-left: 2px solid var(--card-border);
+}
+
+.css-tree li:only-child::after, .css-tree li:only-child::before {
+    display: none;
+}
+
+.css-tree li:only-child { padding-top: 0;}
+
+.css-tree li:first-child::before, .css-tree li:last-child::after {
+    border: 0 none;
+}
+
+.css-tree li:last-child::before {
+    border-right: 2px solid var(--card-border);
+    border-radius: 0 5px 0 0;
+}
+.css-tree li:first-child::after {
+    border-radius: 5px 0 0 0;
+}
+
+.css-tree ul::before {
+    content: '';
+    position: absolute; top: 0; left: 50%;
+    border-left: 2px solid var(--card-border);
+    width: 0; height: 20px;
+    margin-left: -1px;
+}
+
+.css-tree .node-name {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 50px;
+    height: 50px;
+    padding: 0 10px;
+    background: var(--btn-bg);
+    border-radius: 8px;
+    border: 2px solid;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    font-family: 'Fira Code', monospace;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+}
+
+/* Tokens and Node colors */
+.type-number { border-color: #3b82f6 !important; color: #3b82f6 !important;}
+.type-operator { border-color: #ef4444 !important; color: #ef4444 !important;}
+.type-paren { border-color: #10b981 !important; color: #10b981 !important;}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    15%, 45%, 75% { transform: translateX(-3px); }
+    30%, 60% { transform: translateX(3px); }
+}
+.shake {
+    animation: shake 0.3s;
+    border-color: rgba(239, 68, 68, 0.4) !important;
+}

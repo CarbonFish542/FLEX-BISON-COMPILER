@@ -1,0 +1,23 @@
+# Node / NPM
+node_modules/
+npm-debug.log*
+
+# Flex / Bison Generated Files
+flex_bison/lex.yy.c
+flex_bison/calc.tab.c
+flex_bison/calc.tab.h
+flex_bison/calc.exe
+flex_bison/calc
+
+# Backend temps
+backend/temp_expr.txt
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
