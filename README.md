@@ -1,67 +1,81 @@
-<<<<<<< HEAD
-=======
+# Flex & Bison Web Calculator 
 
->>>>>>> 1b27ce282be8588f4fc873c22482d78f02b0959e
-# Flex & Bison Web Calculator 🚀
+A modern, full-stack compiler design project demonstrating the end-to-end pipeline of lexical and syntax analysis. This application uses **Flex** (Lexer) and **Bison** (Parser) to build a high-performance arithmetic engine, integrated with a **Node.js** backend and a sleek, developer-first dark-mode UI.
 
-A modern, full-stack compiler design project demonstrating lexical and syntax analysis. This application uses **FLEX** and **BISON** to build a functional arithmetic engine, with a **Node.js** backend and a sleek, interactive dark-mode UI for visualizing tokens and parse trees.
+---
 
-## 📂 Project Structure
+##  Project Structure
 
 ```text
 /
 ├── backend/
-│   ├── package.json      # Node.js dependencies
-│   └── server.js         # Express server calling the internal calc engine
+│   ├── package.json      # Node dependency manifest
+│   └── server.js         # Express server with dynamic port & engine logic
 ├── flex_bison/
-│   ├── calc.l            # FLEX specification (Lexical Analyzer)
-│   ├── calc.y            # BISON specification (Syntax Parser)
-│   └── build.bat         # Compilation script
+│   ├── calc.l            # Flex specification (Lexer)
+│   ├── calc.y            # Bison specification (Parser & AST)
+│   └── calc.exe          # Compiled engine (Windows)
 ├── frontend/
-│   ├── index.html        # Modern UI Dashboard
-│   ├── style.css         # Cursor-inspired dark theme
-│   └── app.js            # Frontend logic & Tree rendering
-├── .gitignore            # Git exclusion rules
+│   ├── index.html        # Interactive UI Dashboard
+│   ├── style.css         # Modern dark-mode styling
+│   └── app.js            # Result-in-display logic & Tree rendering
+├── Dockerfile            # Container config for cloud hosting (Render)
+├── render.yaml           # Blueprint for one-click deployment
+├── build.bat             # Automated Windows build script
+├── .gitignore            # Clean-repo rules
 └── README.md             # Project documentation
 ```
 
-## ⚙️ System Setup
+---
 
-Before running the application, ensure you have the following tools installed:
+##  Live Demo & Hosting
+This project is configured for one-click deployment on **Render** via **Docker**.
 
-### 1. Compilers (Windows)
-- **Flex & Bison**: [GnuWin32](http://gnuwin32.sourceforge.net/) or **MSYS2** (`pacman -S flex bison`).
-- **GCC**: Part of MinGW or MSYS2.
-Ensure these are added to your System **PATH**.
+Live Demo: https://flex-bison-calculator.onrender.com/
 
-### 2. Node.js
-- Download and install from [nodejs.org](https://nodejs.org/).
+### How to host on Render:
+1.  **Push** all files to your GitHub repository.
+2.  Go to [Render Dashboard](https://dashboard.render.com) → **New +** → **Blueprint**.
+3.  Connect your GitHub repo.
+4.  Render will use the `render.yaml` and `Dockerfile` to automatically install compilers, build the engine, and host your site!
 
 ---
 
-## 💻 Compilation & Execution
+##  Local Setup & Execution
 
-1. **Compile the Parser Engine**:
-   Run the build script in the project root:
-   ```powershell
-   .\build.bat
-   ```
+### 1. Prerequisites (Windows)
+-   **Flex & Bison**: [GnuWin32](http://gnuwin32.sourceforge.net/) or **MSYS2**.
+-   **GCC**: Standard C compiler added to your System `PATH`.
+-   **Node.js**: [nodejs.org](https://nodejs.org/) installed.
 
-2. **Start the Backend**:
-   Navigate to the `backend` folder and start the server:
-   ```bash
-   cd backend
-   npm install
-   node server.js
-   ```
+### 2. Compilation
+To build the internal calculator engine, run the automated script in the root directory:
+```powershell
+.\build.bat
+```
 
-3. **Enjoy!**:
-   Open Your browser at `http://localhost:3000`.
+### 3. Run the App
+Navigate to the `backend` folder and start the server:
+```bash
+cd backend
+npm install
+node server.js
+```
+The application will be live at `http://localhost:3000`.
 
 ---
 
-## ✨ Features
-- **Visual Tokenization**: Real-time display of lexical tokens.
-- **Dynamic Parse Tree**: Interactive hierarchical visualization of the expression's syntax structure.
-- **Premium UI**: Sleek dark-mode interface with smooth animations and result-in-display logic.
-- **LALR Parsing**: Robust mathematics evaluation using Bison's lookahead parsing.
+##  Features
+-   **End-to-End Visualizer**: Trace how a string is tokenized and parsed into a formal structure.
+-   **Interactive Parse Tree**: Real-time rendering of the Abstract Syntax Tree (AST) using a centralized organizational layout.
+-   **Result-in-Display Logic**: Modern calculator UX where results appear directly in the main screen while the expression moves to a secondary history line.
+-   **Cross-Platform Engine**: Integrated backend that handles both Windows and Linux binaries for easy deployment.
+-   **Cloud Ready**: Fully containerized with Docker for 24/7 free hosting.
+
+---
+
+##  Academic Concepts Covered
+-   **Lexical Analysis**: DFA-based tokenization using Flex.
+-   **Syntax Analysis**: LALR(1) parsing using Bison grammar rules.
+-   **AST Generation**: Building hierarchical nodes in C to represent operator precedence.
+-   **Backend Middleware**: Bridging native C executables with modern web APIs.
