@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Flex & Bison Web Calculator 🚀
 
 A modern, full-stack compiler design project demonstrating lexical and syntax analysis. This application uses **FLEX** and **BISON** to build a functional arithmetic engine, with a **Node.js** backend and a sleek, interactive dark-mode UI for visualizing tokens and parse trees.
